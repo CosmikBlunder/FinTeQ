@@ -1,0 +1,23 @@
+name: finex-app
+services:
+  - name: frontend
+    git:
+      repo_clone_url: https://github.com/OWNER/REPO
+    source_dir: frontend
+    dockerfile_path: frontend/Dockerfile
+    instance_size_slug: professional-xs
+    instance_count: 1
+  - name: backend
+    git:
+      repo_clone_url: https://github.com/OWNER/REPO
+    source_dir: backend
+    dockerfile_path: backend/Dockerfile
+    instance_size_slug: professional-xs
+    instance_count: 1
+  - name: ml_service
+    git:
+      repo_clone_url: https://github.com/OWNER/REPO
+    source_dir: ml_service
+    dockerfile_path: ml_service/Dockerfile
+    instance_size_slug: professional-xs
+    instance_count: 1

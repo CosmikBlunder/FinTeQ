@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  ml_service:
+    build: ./ml_service
+    container_name: fin_ml
+    ports:
+      - '5001:5001'
+
+  backend:
+    build: ./backend
+    container_name: fin_backend
+    environment:
+      - ML_SERVICE_URL=http://ml_service:5001
+    ports:
+      - '4000:4000'
+    depends_on:
+      - ml_service
+
+  frontend:
+    build: ./frontend
+    container_name: fin_frontend
+    ports:
+      - '3000:80'
+    depends_on:
+      - backend

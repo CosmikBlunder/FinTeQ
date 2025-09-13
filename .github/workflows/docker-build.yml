@@ -1,0 +1,42 @@
+name: Build and publish Docker images
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/finex-frontend:latest
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/finex-backend:latest
+
+      - name: Build and push ml image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./ml_service
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/finex-ml:latest
+
+  # Optionally add a deploy job that calls a cloud API or runs doctl
